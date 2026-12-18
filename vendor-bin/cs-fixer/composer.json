@@ -1,10 +1,5 @@
 {
     "require-dev": {
-        "nextcloud/coding-standard": "^1.2"
-    },
-	"config": {
-		"platform": {
-			"php": "8.1"
-		}
-	}
+        "nextcloud/coding-standard": "^1.5"
+    }
 }
