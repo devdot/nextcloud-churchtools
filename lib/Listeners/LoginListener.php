@@ -11,7 +11,8 @@ use OCP\User\Events\PostLoginEvent;
  * @template-implements IEventListener<PostLoginEvent>
  * @psalm-suppress UnusedClass
  */
-class LoginListener implements IEventListener {
+final class LoginListener implements IEventListener {
+	#[\Override]
 	public function handle(Event $event): void {
 		UpdatePerson::dispatch($event->getUser());
 	}

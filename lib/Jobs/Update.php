@@ -40,12 +40,12 @@ class Update extends QueuedJob {
 	private array $ctGroups = [];
 
 	/**
-	 * @var array<int, \Devdot\ChurchTools\Api\Generated\Model\GroupTagsItem[]>
+	 * @var array<int, \Devdot\ChurchTools\Api\Generated\Model\Tag[]>
 	 */
 	private array $ctGroupTags = [];
 
 	/**
-	 * @var array<string, array<string, mixed>>
+	 * @var array<string, array{acl: bool, acl_default_no_permission: bool, groups: array<string, array{displayName: string, permissions: int, type: 'circle'|'group'}>, id: int, manage: list<array{displayname: string, id: string, type: 'circle'|'group'|'user'}>, mount_point: string, quota: int, root_id: int, storage_id: int}>
 	 */
 	private array $groupFolders = [];
 
@@ -80,6 +80,7 @@ class Update extends QueuedJob {
 	/**
 	 * @param array $argument
 	 */
+	#[\Override]
 	protected function run($argument): void {
 		if (!$this->apiClient->isAuthenticated()) {
 			throw new \Exception('CT Auth failed!');
@@ -97,6 +98,7 @@ class Update extends QueuedJob {
 			$groups = [];
 			do {
 				$page++;
+				/** @psalm-suppress InvalidArgument */
 				$return = $this->apiClient->getGroups([
 					'page' => $page,
 					'include' => ['tags'],
@@ -152,6 +154,10 @@ class Update extends QueuedJob {
 		// always add a leader group here
 		$ncLeaderGroup = $this->addLeaderGroup($groupName);
 
+		if ($this->folderManager === null) {
+			return;
+		}
+
 		// make sure there is a group folder for this
 		$folder = $this->groupFolders[$groupName] ?? null;
 		if ($folder === null) {
@@ -159,6 +165,7 @@ class Update extends QueuedJob {
 			// TODO: perhaps keep a log of this in DB?
 			$id = $this->folderManager->createFolder($groupName);
 			$folder = $this->folderManager->getFolder($id) ?? throw new Exception('Folder does not exist #' . $id);
+			$folder = $folder->toArray(); // todo: maybe keep the types OCA\GroupFolders\Folder\FolderWithMappingsAndCache everywhere
 		}
 
 		// and configure that group
@@ -176,10 +183,11 @@ class Update extends QueuedJob {
 		// set ACL for those folders
 		$path = '__groupfolders/' . $folder['id'];
 		/** @psalm-suppress MissingDependency */
-		$rules = $this->ruleManager->getAllRulesForPaths($this->rootStorageId, [$path]);
+		$rules = $this->ruleManager?->getAllRulesForPaths($this->rootStorageId, [$path]) ?? [];
 		if (count($rules) === 0) {
 			// find the file id
 			$query = $this->connection->getQueryBuilder();
+			/** @psalm-suppress WeakHash */
 			$query->select(['fileid'])
 				->from('filecache')
 				->where($query->expr()->eq('path_hash', $query->createNamedParameter(md5($path))))

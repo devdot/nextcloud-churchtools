@@ -148,7 +148,7 @@ class OAuth2Controller extends Controller {
 			try {
 				$photo = file_get_contents($oauthData['photoURL']);
 				$avatar = $this->avatarManager->getAvatar($user->getUID());
-				$avatar->set($photo);
+				$avatar->set($photo !== false ? $photo : '');
 				$this->userConfig->setValueString($user->getUID(), $this->appName, 'oauth2_avatar', $oauthData['photoURL']);
 			} catch (\Throwable $e) {
 			}

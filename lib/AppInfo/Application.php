@@ -19,13 +19,14 @@ use Psr\Container\ContainerInterface;
  * @psalm-api
  */
 class Application extends App implements IBootstrap {
-	public const APP_ID = 'churchtools_integration';
+	public const string APP_ID = 'churchtools_integration';
 
 	/** @psalm-suppress PossiblyUnusedMethod */
 	public function __construct() {
 		parent::__construct(self::APP_ID);
 	}
 
+	#[\Override]
 	public function register(IRegistrationContext $context): void {
 		require_once(__DIR__ . '/../../vendor/autoload.php');
 
@@ -33,7 +34,6 @@ class Application extends App implements IBootstrap {
 		$context->registerService(Client::class, function (ContainerInterface $c): Client {
 			/** @var string */
 			$appName = $c->get('appName');
-			/** @var IAppConfig */
 			$appConfig = $c->get(IAppConfig::class);
 
 			$name = $appConfig->getValueString('theming', 'name', 'Nextcloud');
@@ -56,6 +56,7 @@ class Application extends App implements IBootstrap {
 		$context->registerAlternativeLoginProvider(AlternativeLoginProvider::class);
 	}
 
+	#[\Override]
 	public function boot(IBootContext $context): void {
 	}
 }

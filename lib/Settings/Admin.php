@@ -21,6 +21,7 @@ class Admin implements IDelegatedSettings {
 	) {
 	}
 
+	#[\Override]
 	public function getForm(): TemplateResponse {
 		$this->provideInitialStateFromConfigString('url', 'https://deine-gemeinde.church.tools');
 		$this->provideInitialStateFromConfigString('user_prefix');
@@ -54,18 +55,22 @@ class Admin implements IDelegatedSettings {
 		$this->state->provideInitialState($state, $this->config->getValueBool($this->appName, $state, $default, $lazy));
 	}
 
+	#[\Override]
 	public function getName(): string {
 		return $this->appName . '_admin';
 	}
 
+	#[\Override]
 	public function getAuthorizedAppConfig(): array {
 		return [];
 	}
 
+	#[\Override]
 	public function getSection() {
 		return 'churchtools_integration'; // Name of the previously created section.
 	}
 
+	#[\Override]
 	public function getPriority() {
 		return 1;
 	}

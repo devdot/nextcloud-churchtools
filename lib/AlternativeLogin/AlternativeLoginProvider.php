@@ -14,7 +14,7 @@ use OCP\IURLGenerator;
 /**
  * @psalm-suppress UndefinedClass
  */
-class AlternativeLoginProvider implements IAlternativeLoginProvider {
+final class AlternativeLoginProvider implements IAlternativeLoginProvider {
 	/**
 	 * @psalm-suppress PossiblyUnusedMethod
 	 */
@@ -28,6 +28,7 @@ class AlternativeLoginProvider implements IAlternativeLoginProvider {
 	) {
 	}
 
+	#[\Override]
 	public function getAlternativeLogins(): array {
 		return [
 			new ChurchToolsLogin($this->appName, $this->appConfig, $this->urlGenerator, $this->request, $this->session),

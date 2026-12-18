@@ -25,18 +25,22 @@ class ChurchToolsLogin implements IAlternativeLogin {
 
 	}
 
+	#[\Override]
 	public function getLabel(): string {
 		return $this->config->getValueString($this->appName, 'oauth2_login_label');
 	}
 
+	#[\Override]
 	public function getLink(): string {
 		return $this->urlGenerator->linkToRoute($this->appName . '.oauth2.redirect');
 	}
 
+	#[\Override]
 	public function getClass(): string {
 		return 'churchtools_integration_login';
 	}
 
+	#[\Override]
 	public function load(): void {
 		// store redirect
 		$this->session->set('login_redirect_url', $this->request->getParam('redirect_url'));

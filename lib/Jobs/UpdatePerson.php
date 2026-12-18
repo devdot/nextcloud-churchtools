@@ -19,7 +19,7 @@ class UpdatePerson extends QueuedJob {
 	/**
 	 * @var \Devdot\ChurchTools\Api\Generated\Model\Role[]
 	 */
-	private static array $groupRoles;
+	private static array $groupRoles = [];
 	private string $userPrefix;
 	private string $groupPrefix;
 	private string $leaderGroupSuffix;
@@ -49,8 +49,9 @@ class UpdatePerson extends QueuedJob {
 	}
 
 	/**
-	 * @param array{user: IUser, person: ?Person} $argument
+	 * @param array{user: ?IUser, person: ?Person} $argument
 	 */
+	#[\Override]
 	protected function run($argument): void {
 		if (!$this->apiClient->isAuthenticated()) {
 			throw new \Exception('CT Auth failed!');
@@ -113,12 +114,12 @@ class UpdatePerson extends QueuedJob {
 	 * @return \Devdot\ChurchTools\Api\Generated\Model\Role[]
 	 */
 	private static function getGroupRoles(Client $client): array {
-		if (!isset(self::$groupRoles)) {
-			self::$groupRoles = [];
-
+		if (empty(self::$groupRoles)) {
 			$roles = $client->getGroupRoles()->data;
 			foreach ($roles as $role) {
-				self::$groupRoles[$role->id] = $role;
+				if ($role instanceof Role) {
+					self::$groupRoles[$role->id] = $role;
+				}
 			}
 		}
 		return self::$groupRoles;

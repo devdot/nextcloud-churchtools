@@ -21,18 +21,22 @@ class DefaultLogin implements IAlternativeLogin {
 
 	}
 
+	#[\Override]
 	public function getLabel(): string {
 		return $this->l->t('Log in with username or email');
 	}
 
+	#[\Override]
 	public function getLink(): string {
 		return '#body-login';
 	}
 
+	#[\Override]
 	public function getClass(): string {
 		return 'churchtools_integration_default_login';
 	}
 
+	#[\Override]
 	public function load(): void {
 		// make sure the option is enabled
 		if ($this->config->getValueBool($this->appName, 'oauth2_hide_default')) {
