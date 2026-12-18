@@ -1,6 +1,7 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
+import { translate as t, translatePlural as n } from '@nextcloud/l10n'
 import App from './Components/SettingsAdmin.vue'
-Vue.mixin({ methods: { t, n } })
 
-const View = Vue.extend(App)
-new View().$mount('#churchtools_integration_settings')
+const app = createApp(App)
+app.mixin({ methods: { t, n } })
+app.mount('#churchtools_integration_settings')

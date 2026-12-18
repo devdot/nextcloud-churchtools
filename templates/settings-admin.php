@@ -1,4 +1,4 @@
 <?php
-script('churchtools_integration', 'settings-admin');
+script('churchtools_integration', 'churchtools_integration-settings-admin');
 ?>
-<form id="churchtools_integration_settings" class="sub-section"></form>
+<div id="churchtools_integration_settings"></div>
