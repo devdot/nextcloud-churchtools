@@ -20,7 +20,7 @@
   "dependencies": {
     "@nextcloud/axios": "^2.5.1",
     "@nextcloud/initial-state": "^3.0",
-    "@nextcloud/l10n": "^3.5",
+    "@nextcloud/l10n": "^4.0",
     "@nextcloud/router": "^3.0",
     "@nextcloud/vue": "^9.15",
     "vue": "^3.5"
